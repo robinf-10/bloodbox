@@ -27,7 +27,7 @@ function render(){const l=L(),p=price(S);
  $('sumLines').innerHTML=rows.map(([a,b])=>`<tr><th scope="row">${E(a)}</th><td>${E(b)}</td></tr>`).join('');
  $('sumK').innerHTML=[[l.sInit,eur(p.init)],[l.sMonth,eur(p.month)],[l.sY1,eur(p.y1)],[l.s36,eur(p.t36)],[l.sBox,eur(p.perBox)],[l.sDraw,eur(p.perDraw,2)]].map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('');
  $('bbY1').textContent=`${eur(p.y1)} ${l.ht}`;$('bbM').textContent=`${l.sY1} · ${eur(p.month)} / ${BB.lang==='fr'?'mois':'month'}`;
- $('bbQuote').href=`produit.html?subj=devis&n=${S.n}&type=${S.type}&host=${S.host}#contact`}
+ $('bbQuote').href=`index.html?subj=devis&n=${S.n}&type=${S.type}&host=${S.host}#contact`}
 document.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
  if(k==='type'){S.type=v;[S.form,S.n]=PRESET[v]}else if(k==='pilot')S.pilot=v==='1';else S[k]=v;render();
  document.querySelector(`.op[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})});

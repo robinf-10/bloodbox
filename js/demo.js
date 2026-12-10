@@ -216,7 +216,7 @@ function showBilan(){S.phase='bilan';renderSteps();const l=L(),b=$('bilan');
   <div class="tl"><h2>${l.biLog}</h2><ol>${[...S.log].reverse().map(e=>`<li class="${e.me?'me':''}"><time class="num">${e.time}</time><span>${BB.esc(e.fn(l))}</span></li>`).join('')}</ol></div>
   <div class="sts"><div><span class="st" data-s="demo"><i></i>${l.biInDemo}</span><p>${l.biInDemoL}</p></div><div><span class="st" data-s="validate"><i></i>${l.biVal}</span><p>${l.biValL}</p></div><div><span class="st" data-s="paper"><i></i>${l.biPaper}</span><p>${l.biPaperL}</p></div></div>
   <p class="warn">${l.biWarn}</p>
-  <div class="acts"><button class="btn" data-b="again">${l.again}</button><button class="btn ghost" data-b="other">${l.other}</button><a class="btn ghost" href="produit.html#conception">${l.how}</a></div>`;
+  <div class="acts"><button class="btn" data-b="again">${l.again}</button><button class="btn ghost" data-b="other">${l.other}</button><a class="btn ghost" href="index.html#conception">${l.how}</a></div>`;
   b.hidden=false;b.scrollTop=0;b.focus({preventScroll:true});$('pause').hidden=true;
   if(gsap&&!reduce.matches)gsap.from(b.querySelectorAll('h1,.you>*,.tl li,.sts>*,.warn,.acts'),{y:24,opacity:0,duration:.6,stagger:.03,ease:'power3.out',clearProps:'all'})}
 $('bilan').addEventListener('click',e=>{const k=e.target.closest('[data-b]')?.dataset.b;if(!k)return;$('subs').hidden=true;begin('play',S.lab)});
