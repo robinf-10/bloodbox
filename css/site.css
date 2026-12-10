@@ -202,10 +202,10 @@ main>section{padding:var(--gap) 0}
 @media(max-width:900px){.vals{grid-template-columns:1fr}.vals .tile{min-height:0}}
 
 /* 8 · conclusion */
-.cta{background:var(--navy);color:#fff}
+.cta{background:var(--paper)}
+.cta+.contact{background:var(--paper-2)} /* alternance blanc / gris */
 .cta-logo{width:min(380px,70vw);height:auto;margin:0 auto 48px}
 .cta h2{font-size:clamp(40px,6vw,88px)}
-.cta .lead{color:#c6cfe0}
 /* tuile du prototype : vue radio sur fond marine, lien vers l'explorateur */
 .tile.proto{grid-column:span 3;flex-direction:row;align-items:center;padding:0 0 0 clamp(26px,3vw,48px);background:var(--navy);color:#fff}
 .tile.proto>div{flex:1 1 40%;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:48px 0}
@@ -215,11 +215,10 @@ main>section{padding:var(--gap) 0}
 .rg li{display:grid;align-content:start;gap:4px;padding-top:12px;border-top:2px solid var(--paper-3)}
 .rg span{color:var(--ink-2);font-size:15px}
 .cta .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cta .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
 @media(max-width:900px){.tile.proto{grid-column:auto;flex-direction:column;padding:clamp(26px,3vw,40px) clamp(26px,3vw,40px) 0}.tile.proto>div{padding:0}.tile.proto img{width:calc(100% + 80px);margin:0 -40px}.rg{grid-template-columns:1fr 1fr}}
 
 /* le film de présentation */
-.film{padding:var(--gap) 0 calc(var(--gap)*.6);background:var(--paper)}
+.film{padding:var(--gap) 0 calc(var(--gap)*.6);background:var(--paper-2)}
 .film-frame{max-width:1080px;margin:48px auto 20px;border-radius:var(--r);overflow:hidden;background:var(--graphite);box-shadow:0 30px 80px rgba(0,27,75,.18)}
 .film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 
@@ -230,7 +229,7 @@ main>section{padding:var(--gap) 0}
 .hero .acts .btn{transition:background .2s}
 
 /* l'entreprise */
-.company{padding:var(--gap) 0;background:var(--paper)}
+.company{padding:var(--gap) 0;background:var(--paper-2)}
 .co-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
 .co-id{display:flex;flex-direction:column;align-items:center;gap:18px;background:var(--paper-2);border-radius:var(--r);padding:clamp(28px,4vw,56px)}
 .co-id img{width:min(340px,100%);height:auto}

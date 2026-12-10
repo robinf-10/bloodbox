@@ -49,8 +49,8 @@ function renderLists(){const l=L(),a=l.app;
   $('process').innerHTML=l.steps.map(([b,d])=>`<li class="${d?'':'todo'}"><b>${E(b)}</b><span>${E(d?l.done:l.todo)}</span></li>`).join('');
   $('lcList').innerHTML=l.lc.map(([b,s])=>`<li><b>${E(b)}</b>${stTag(s)}</li>`).join('');
   $('enFacts').innerHTML=l.enFacts.map(([b,d])=>`<li><b>${E(b)}</b><span>${E(d)}</span></li>`).join('');
-  $('ofList').innerHTML=l.ofList.map(([n,sz,pr,u,a,b2])=>`<article class="of"><h3>${E(n)}</h3><p class="sz">${E(sz)}</p><p class="pr"><b class="num">${E(pr)}</b><span>${E(u)}</span></p><ul><li>${E(a)}</li><li>${E(b2)}</li></ul></article>`).join('');
-  $('bkRows').innerHTML=l.bkRows.map(([a,b2,c],i,arr)=>`<tr class="${i===arr.length-1?'tot':''}"><th scope="row">${E(a)}</th><td>${E(b2)}</td><td>${E(c)}</td></tr>`).join('');
+
+
   $('team').innerHTML=l.team.map(([a2,b])=>`<div><dt>${E(a2)}</dt><dd>${E(b)}</dd></div>`).join('');
   $('road').innerHTML=l.road.map(([b,n])=>`<li class="${n}"><span>${E(b)}</span>${n?`<em>${E(l.now)}</em>`:''}</li>`).join('');
   selectSw(swTab);balance();v1Render();splitReveal()}
