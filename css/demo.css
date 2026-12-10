@@ -160,3 +160,4 @@ tr.grp td{background:#f5f7fa;font-weight:700;font-size:12.5px}
 .scene.flat .fail{position:static;order:-1;flex:1 0 100%}
 .scene.flat{flex-wrap:wrap;align-content:center}
 @media(max-width:900px){.subs{left:50%}.minifoot{flex-wrap:wrap;gap:10px}.minifoot .org{margin-left:0;flex:none}}
+.mission p.hint{font-size:13px;opacity:.85}

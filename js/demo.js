@@ -114,17 +114,17 @@ const ORDER=['context','prep','draw','check','send','lab','bilan'];
 function renderSteps(){const k=STEP[S.phase],n=ORDER.indexOf(k);[...$('steps').children].forEach((li,i)=>{li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);if(i===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}
 function renderMission(){const l=L(),ph=S.phase,i=S.i,n=i+1,t=S.tubes[i],el=$('mission');
   const sw=x=>`<p><span class="tube" style="--c:${CAP[x.cap]}"></span><b>${BB.esc(tube(x.k)[0])}</b> · ${BB.esc(tube(x.k)[1])}</p>`;
-  const B=(k,label,cls='')=>`<button class="btn ${cls}" data-act="${k}" ${S.mode==='guide'?'disabled':''}>${BB.esc(label)}</button>`;
+  const B=(k,label,cls='')=>`<button class="btn ${cls}" data-act="${k}" ${S.mode==='guide'||S.auto?'disabled':''}>${BB.esc(label)}</button>`;
   const val=`<span class="st" data-s="validate"><i></i>${BB.esc(l.lblNote)}</span>`;
   let h='',tone='';
-  if(ph==='context')h=`<h2>${l.cxH}</h2><p>${l.cxP}</p><p class="k">${l.cxP2}</p><div class="acts">${B('toDock',l.cxA)}</div>`;
+  if(ph==='context')h=`<h2>${l.cxH}</h2><p>${l.cxP}</p><p class="k">${l.cxP2}</p><div class="acts">${B('toDock',l.cxA)}</div><p class="k hint">${l.scrollHint}</p>`;
   else if(ph==='dock'){tone='ok';h=`<h2>${l.dkH}</h2><p>${l.dkP}</p><p class="k">${l.dkK}</p><div class="acts">${B('lift',l.dkA)}</div>`}
   else if(ph==='badge')h=`<h2>${l.bdH}</h2><p>${l.bdP}</p><div class="acts">${B('badge',l.bdA)}</div>`;
   else if(ph==='patients')h=`<h2>${l.ptH}</h2><p>${l.ptP}</p><div class="acts">${B('patient',l.ptA)}${B('skip',l.ptSkip,'ghost')}</div>`;
   else if(ph==='nosession'){tone='amber';h=`<h2>${l.nsH}</h2><p>${l.nsP}</p><div class="acts">${B('open',l.nsA,'amber')}</div>`}
   else if(ph==='identity')h=`<h2>${l.idH}</h2><p class="idbox"><b>DURAND Marie</b> · ${S.lab?'12/03/1952 · '+(BB.lang==='fr'?'dossier':'record')+' 12048213':'12/03/1952 · '+(BB.lang==='fr'?'Cardiologie · ch. 12':'Cardiology · room 12')}</p><p class="k">${l.idP}</p><div class="acts">${B('idok',l.idA)}</div>`;
   else if(ph==='take'){
-    const head=S.redo&&i===1?`<h2>${l.rdH}</h2><p>${l.rdP}</p>`:i===0?`<h2>${l.opH}</h2><p class="k">${l.opP}</p>`:S.after==='ok'&&i===2?`<h2>${l.okH}</h2><p class="k">${l.okP}</p>`:`<h2>${l.tkH(n)}</h2>`;
+    const head=S.redo&&i===1?`<h2>${l.rdH}</h2><p>${l.rdP}</p>`:i===0?`<h2>${l.opH}</h2><p class="k">${l.opP}</p>`:S.after==='ok'&&i===2?`<h2>${l.okH}</h2><p class="k">${l.okP}</p>`:`<h2>${l.tkH(n)}</h2>${S.lab?'':`<p class="k">${l.tkAuto}</p>`}`;
     h=head+sw(t)+`<div class="acts">${B('take',S.redo&&i===1?l.rdA:l.tkA(n))}${i===4?B('close',l.close,'ghost'):''}</div>`}
   else if(ph==='sampling')h=`<h2>${l.sampling}</h2>${sw(t)}<div class="prog"><i id="prog"></i></div>`;
   else if(ph==='print')h=`<h2>${l.prH}</h2>${sw(t)}<p class="k">${l.prP}</p>${val}<div class="acts">${B('print',l.prA)}</div>`;
@@ -168,7 +168,11 @@ const doTake=once(async()=>{const i=S.i,t=S.tubes[i];go('sampling');
   const pg=$('prog');if(pg&&gsap)gsap.to(pg,{scaleX:1,duration:d(1.4),ease:'none'});await wait(1500);
   tick(1);log(l=>l.lg.take(i+1,l.tt[t.k]),true);
   if(tb)tb.setFill(Math.min(1,(S.redo&&i===1?5:t.ml)/t.v));
-  if(S.lab){if(tb)tb.setLabel(true);toDrop()}else{cam('guide');go('print')}});
+  const auto=i>0&&S.mode!=='guide';if(auto)S.auto=true;
+  if(S.lab){if(tb)tb.setLabel(true);toDrop()}else{cam('guide');go('print')}
+  if(auto)setTimeout(autoTube,0)});
+/* tubes 2 à 5 : étiquette, guide et dépôt s'enchaînent seuls (le tube 1 montre chaque geste) */
+async function autoTube(){if(S.phase==='print'){await wait(400);await doPrint()}if(S.phase==='guide')await doGuide();S.auto=false;if(S.phase==='drop'){await wait(300);await doDrop()}}
 const doPrint=once(async()=>{const i=S.i;S.scr='printed';renderScreen();
   if(!flat){const P=box.printed,o=box.slotOut;P.position.copy(o);P.visible=true;await tw(P.position,{z:o.z+.3,duration:.9,ease:'power1.out'})}
   log(l=>l.lg.print(i+1,tid(i)));S.scr=null;go('guide')});
@@ -237,6 +241,12 @@ async function guide(choice,lab){begin('guide',lab);
   doFlap();nar('courier');while(S.phase!=='lab')await wait(300);
   nar('lab');await wait(4200);showBilan();nar('bilan');await wait(5000);$('subs').hidden=true}
 $('pause').addEventListener('click',togglePause);
+/* faire défiler sur la vue de la boîte = action principale de l'étape (jamais un choix du soignant) */
+let wAcc=0,wLast=0;
+$('scene').addEventListener('wheel',e=>{const m=e.target.closest?.('.mission');if(m&&m.scrollHeight>m.clientHeight+2)return;
+  e.preventDefault();if(!S||S.mode==='guide'||busy||S.auto||['alert','patients','bilan'].includes(S.phase))return;
+  const now=performance.now();if(now-wLast<900)return;wAcc=e.deltaY>0?wAcc+e.deltaY:0;if(wAcc<60)return;wAcc=0;wLast=now;
+  const b=$('mission').querySelector('.acts button:not(.ghost):not([disabled])');if(b)b.click()},{passive:false});
 addEventListener('keydown',e=>{if(e.code==='Space'&&S?.mode==='guide'&&S.phase!=='bilan'){e.preventDefault();togglePause()}});
 function togglePause(){paused=!paused;paused?gsap.globalTimeline.pause():gsap.globalTimeline.resume();$('pause').textContent=L()[paused?'resume':'pause']}
 
