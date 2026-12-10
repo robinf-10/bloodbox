@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodBox · Smart Blood Management (projet étudiant)</title>
+<meta name="description" content="BloodBox, projet étudiant ILIS : une boîte connectée qui guide, étiquette, pèse, garde à température et trace les prélèvements sanguins, du lit du patient au laboratoire. Produit en conception, non commercialisé.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#probleme" data-t="skip"></a>
+
+<header class="bar" id="bar">
+ <a class="mark" href="#hero"><img src="assets/wordmark-color.png" width="900" height="134" data-ta="alt:logoAlt" alt="BloodBox"></a>
+ <nav aria-label="Sections"><a href="#produit" data-t="nProd"></a><a href="#conception" data-t="nConc"></a><a href="#offres" data-t="nOff"></a><a href="index.html" data-t="nEnt"></a><a href="#contact" data-t="nCont"></a><a href="conception.html" data-t="nProto"></a><a href="logiciel.html" data-t="nSoft"></a></nav>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn ghost sm" href="demo.html" data-t="nDemo"></a><a class="btn sm" href="acheter.html" data-t="nBuy"></a>
+</header>
+
+<main>
+<!-- 1. Hero -->
+<section class="hero" id="hero">
+ <div class="hero-txt">
+  <h1><img class="lockup" src="assets/lockup-color.png" width="1200" height="226" data-ta="alt:logoAlt" alt="BloodBox"></h1>
+  <p class="lead" data-t="heroP"></p>
+  <div class="acts"><a class="btn" href="demo.html" data-t="heroB"></a><a class="link" href="#film" data-t="heroF"></a></div>
+ </div>
+ <div class="hero-vis" aria-hidden="true"><canvas id="heroGl"></canvas><img class="poster" src="assets/render-hero.png" alt="" width="1600" height="1000"></div>
+ <p class="note" data-t="heroN"></p>
+</section>
+
+<!-- 1 bis. Le film -->
+<section class="film" id="film" aria-labelledby="fiH">
+ <div class="wrap">
+  <div class="head c"><h2 id="fiH" data-t="fiH"></h2><p class="lead" data-t="fiP"></p></div>
+  <div class="film-frame"><video id="pub" controls playsinline preload="none" poster="assets/pub-poster.jpg" width="1280" height="720" data-ta="aria-label:fiA"><source src="assets/pub-bloodbox.mp4" type="video/mp4"></video></div>
+  <p class="small c" data-t="fiN"></p>
+ </div>
+</section>
+
+<!-- 2. Le problème -->
+<section class="problem" id="probleme" aria-labelledby="prH">
+ <div class="wrap">
+  <h2 id="prH" class="reveal" data-t="prH"></h2>
+  <p class="lead c" data-t="prP"></p>
+  <a class="link c" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7164707/" target="_blank" rel="noopener" data-t="src70"></a>
+  <div class="stats" id="stats"></div>
+  <p class="small c" data-t="prNote"></p>
+ </div>
+</section>
+
+<!-- 3. Le produit -->
+<section class="product dark" id="produit" aria-labelledby="pdH">
+ <div class="wrap head c"><h2 id="pdH" data-t="pdH"></h2><p class="lead" data-t="pdP"></p></div>
+ <div class="pd-stage" id="pdStage">
+  <div class="pd-vis"><canvas id="pdGl" aria-hidden="true"></canvas><div class="cos" id="pdCos" aria-hidden="true"></div>
+   <div class="si" id="si" aria-hidden="true"><span data-t="siDpi"></span><span data-t="siPost"></span><span data-t="siLab"></span></div>
+   <div class="pd-dots" id="pdDots" aria-hidden="true"></div></div>
+  <ol class="stops" id="stops"></ol>
+ </div>
+ <p class="wrap fail" id="pdFail" hidden data-t="fail"></p>
+</section>
+
+<!-- 4. La balance -->
+<section class="scale" id="balance" aria-labelledby="bH">
+ <div class="wrap">
+  <div class="head c"><h2 id="bH" data-t="bH"></h2><p class="lead" data-t="bP"></p></div>
+  <div class="s-tile">
+   <div class="s-ctrl">
+    <fieldset class="s-types"><legend data-t="bType"></legend><div id="sTypes"></div></fieldset>
+    <label class="s-range"><span data-t="bMass"></span><input type="range" id="sMass" min="0" max="1" step="0.01"></label>
+    <p class="small" data-t="bThr"></p>
+   </div>
+   <div class="s-out" data-ui>
+    <svg class="s-tube" viewBox="0 0 80 300" aria-hidden="true"><rect x="16" y="40" width="48" height="250" rx="24" fill="#e8e8ed"/><clipPath id="tc"><rect x="16" y="40" width="48" height="250" rx="24"/></clipPath><rect id="sBlood" clip-path="url(#tc)" x="16" y="290" width="48" height="0" fill="#8a0a12"/><rect id="sThrLine" x="6" y="0" width="68" height="4" fill="#001b4b"/><rect id="sCap" x="10" y="6" width="60" height="44" rx="8" fill="#7fb2e5"/></svg>
+    <dl class="s-calc num">
+     <div><dt data-t="bMass"></dt><dd id="oMass"></dd></div>
+     <div><dt data-t="bTare"></dt><dd id="oTare"></dd></div>
+     <div><dt data-t="bNet"></dt><dd id="oNet"></dd></div>
+     <div class="big"><dt data-t="bVol"></dt><dd id="oVol"></dd></div>
+    </dl>
+    <p class="s-msg" id="sMsg" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5. Le parcours -->
+<section class="flow" id="parcours" aria-labelledby="flH">
+ <div class="wrap head c"><h2 id="flH" data-t="flH"></h2><p class="lead" data-t="flP"></p></div>
+ <div class="fl-pin" id="flPin">
+  <div class="fl-lanes" aria-hidden="true"><span data-t="laneD"></span><span data-t="laneT"></span></div>
+  <div class="fl-tokens" aria-hidden="true"><i class="tok-d"></i><i class="tok-t"></i></div>
+  <ol class="fl-track" id="flTrack"></ol>
+ </div>
+</section>
+
+<!-- 6. La conception : tuiles -->
+<section class="design" id="conception" aria-labelledby="cnH">
+ <div class="wrap">
+  <div class="head c"><h2 id="cnH" data-t="cnH"></h2><p class="lead" data-t="cnP"></p></div>
+  <div class="bento">
+   <article class="tile w2 img"><div><span class="st" data-s="validate"><i></i><span data-t="sVal"></span></span><h3 data-t="tLabelH"></h3><p data-t="tLabelP"></p><span class="st" data-s="future"><i></i><span data-t="tLabelF"></span></span></div><img src="assets/render-label.png" alt="" data-ta="alt:imgLabel" loading="lazy" width="1600" height="1000"></article>
+   <article class="tile img dark"><div><span class="st" data-s="validate"><i></i><span data-t="sVal"></span></span><h3 data-t="tColdH"></h3><p data-t="tColdP"></p></div><img src="assets/render-cold.png" alt="" data-ta="alt:imgCold" loading="lazy" width="1600" height="1000"></article>
+   <article class="tile proto"><div><span class="st" data-s="demo"><i></i><span data-t="sDemo"></span></span><h3 data-t="tProtoH"></h3><p data-t="tProtoP"></p><a class="btn" href="conception.html" data-t="tProtoA"></a></div><img src="assets/render-xray.png" alt="" data-ta="alt:imgXray" loading="lazy" width="1600" height="1000"></article>
+   <article class="tile w3 soft"><div class="sw-txt"><span class="st" data-s="paper"><i></i><span data-t="sPaper"></span></span><h3 data-t="tSwH"></h3><p data-t="tSwP"></p><p class="small" data-t="swReq"></p><a class="btn" href="logiciel.html" data-t="swOpen" style="margin-top:8px"></a></div>
+    <div class="app" data-ui><div class="ah" id="swHead"></div><div class="atabs" role="tablist" id="swTabs"></div>
+     <div class="apanes"><div class="apane" id="swP0" role="tabpanel" aria-labelledby="swTab0"></div><div class="apane" id="swP1" role="tabpanel" aria-labelledby="swTab1" hidden></div><div class="apane" id="swP2" role="tabpanel" aria-labelledby="swTab2" hidden><div class="kpis" id="kpis"></div><div class="nt w" id="inc0"></div><div class="nt w" id="inc1"></div><p class="sm" data-t="kpiNote"></p></div></div></div></article>
+   <article class="tile"><h3 data-t="tCdcH"></h3><p data-t="tCdcP"></p><ul class="lst" id="cdList"></ul></article>
+   <article class="tile"><h3 data-t="tProcH"></h3><ul class="lst" id="process"></ul></article>
+   <article class="tile"><h3 data-t="tLifeH"></h3><p data-t="tLifeP"></p><ul class="lst" id="lcList"></ul></article>
+   <article class="tile w2 sk"><img src="assets/render-sketch-explode.png" data-ta="alt:skAlt" alt="" loading="lazy" width="1600" height="1000"><p class="small" data-t="imgNote"></p></article>
+   <article class="tile"><h3 data-t="tTeamH"></h3><dl class="team" id="team"></dl></article>
+  </div>
+ </div>
+</section>
+
+<!-- 7. Les valeurs -->
+<section class="values" id="valeurs" aria-labelledby="vH">
+ <div class="wrap">
+  <div class="head c"><h2 id="vH" data-t="vH"></h2></div>
+  <div class="vals">
+   <article class="tile v1 dark"><h3 data-t="v1H"></h3><p class="lead" data-t="v1S"></p>
+    <div class="v-card" data-ui><p class="q" data-t="v1Q"></p><div class="row"><button class="btn ghost" data-v1="redo" data-t="redo2"></button><button class="btn ghost" data-v1="ok" data-t="ok2"></button></div><p class="lg num" id="v1Log" aria-live="polite"></p></div></article>
+   <article class="tile v2"><h3 data-t="v2H"></h3><p class="lead" data-t="v2S"></p>
+    <div class="msg" id="v2" data-ui><p class="bad" data-t="v2Bad"></p><div class="good"><b data-t="v2Good"></b><span data-t="v2Sub"></span></div></div><button class="link btnlink" id="v2Re" data-t="v2Re"></button></article>
+   <article class="tile v3"><h3 data-t="v3H"></h3><p class="lead" data-t="v3S"></p><ol class="road" id="road"></ol></article>
+  </div>
+  <p class="small c v-more" data-t="vMore"></p>
+ </div>
+</section>
+
+<!-- 7 bis. L'entreprise -->
+<section class="company" id="entreprise" aria-labelledby="enH">
+ <div class="wrap">
+  <div class="co-grid">
+   <div class="co-id"><img src="assets/logo-nextdaylabs.png" alt="Next Day Labs" width="1528" height="734"><span class="st" data-s="paper"><i></i><span data-t="enSt"></span></span></div>
+   <div><h2 id="enH" data-t="enH"></h2><p class="lead" data-t="enP"></p><ul class="facts" id="enFacts"></ul><a class="btn" href="index.html" data-t="enMore" style="margin-top:32px"></a></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 ter. Les offres et les prix -->
+<section class="offers" id="offres" aria-labelledby="ofH">
+ <div class="wrap">
+  <div class="head c"><h2 id="ofH" data-t="ofH"></h2><p class="lead" data-t="ofP"></p></div>
+  <div class="ofg" id="ofList"></div>
+  <p class="of-all" data-t="ofAll"></p>
+  <div class="basket"><div><h3 data-t="bkH"></h3><p data-t="bkP"></p></div><table class="num"><tbody id="bkRows"></tbody></table></div>
+  <p class="c" style="margin-top:28px"><a class="btn big" href="acheter.html" data-t="ofCfg"></a></p>
+  <p class="small c" data-t="ofNote"></p>
+ </div>
+</section>
+
+<!-- 8. Conclusion -->
+<section class="cta" id="cta">
+ <div class="wrap c"><img class="cta-logo" src="assets/lockup-negative.png" alt="" width="1200" height="226"><h2 data-t="ctH"></h2><p class="lead" data-t="ctP"></p><div class="acts c"><a class="btn big" href="demo.html" data-t="ctA"></a><a class="btn big ghost" href="conception.html" data-t="ctB"></a></div></div>
+</section>
+<!-- 9. Nous contacter -->
+<section class="contact" id="contact" aria-labelledby="ctcH">
+ <div class="wrap ct-grid">
+  <div class="ct-txt"><h2 id="ctcH" data-t="ctcH"></h2><p class="lead" data-t="ctcP"></p><ul class="ct-why" id="ctWhy"></ul><p class="small" data-t="ctcNote"></p></div>
+  <div class="ct-card" data-ui>
+   <form id="ctForm" novalidate>
+    <fieldset class="subj"><legend data-t="fSubj"></legend><div id="fSubjOpts"></div></fieldset>
+    <div class="row2"><label><span data-t="fName"></span><input name="name" autocomplete="name" required></label><label><span data-t="fRole"></span><select name="role" id="fRoleSel"></select></label></div>
+    <div class="row2"><label><span data-t="fOrg"></span><input name="org" autocomplete="organization" required></label><label><span data-t="fType"></span><select name="type" id="fTypeSel"></select></label></div>
+    <div class="row2"><label><span data-t="fMail"></span><input name="mail" type="email" autocomplete="email" required></label><label><span data-t="fBoxes"></span><select name="boxes" id="fBoxSel"></select></label></div>
+    <label><span data-t="fMsg"></span><textarea name="msg" rows="4"></textarea></label>
+    <label class="cons"><input type="checkbox" name="ok" required><span data-t="fCons"></span></label>
+    <p class="err" id="ctErr" role="alert"></p>
+    <button class="btn" type="submit" data-t="fSend"></button>
+   </form>
+   <div class="ct-done" id="ctDone" hidden tabindex="-1"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="in">
+  <div class="brands"><img class="logo" src="assets/lockup-color.png" alt="" width="1200" height="226"><div class="org"><img src="assets/logo-nextdaylabs.png" alt="Next Day Labs" width="1528" height="734"><span data-t="orgL"></span></div></div>
+  <div class="cols">
+   <div><h4 data-t="fLeg"></h4><ul><li><span class="st" data-s="demo"><i></i><span data-t="sDemo"></span></span></li><li><span class="st" data-s="paper"><i></i><span data-t="sPaper"></span></span></li><li><span class="st" data-s="validate"><i></i><span data-t="sVal"></span></span></li><li><span class="st" data-s="future"><i></i><span data-t="sFut"></span></span></li></ul></div>
+   <div><h4 data-t="fSrc"></h4><ul>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7164707/" target="_blank" rel="noopener" data-t="src1"></a></li>
+    <li><a href="https://doi.org/10.11613/BM.2014.040" target="_blank" rel="noopener" data-t="src2"></a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7109505/" target="_blank" rel="noopener" data-t="src3"></a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4622196" target="_blank" rel="noopener" data-t="src4"></a></li>
+    <li><a href="https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Vue%20d%27ensemble.pdf" target="_blank" rel="noopener" data-t="src5"></a></li></ul></div>
+   <div><h4 data-t="fCred"></h4><ul><li data-t="cred4"></li><li data-t="cred3"></li></ul></div>
+  </div>
+  <p class="legal" data-t="foot"></p>
+ </div>
+</footer>
+
+<script src="js/contact.js"></script>
+<script type="module" src="js/site.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

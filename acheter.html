@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configurer BloodBox · Next Day Labs (projet étudiant)</title>
+<meta name="description" content="Configurez BloodBox : établissement, formule (achat ou location), nombre de boîtes, recharge et pilote. Simulation indicative d'un projet étudiant, aucune offre commercialisée.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/acheter.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-acheter.js"></script>
+</head>
+<body class="buy">
+<a class="skip" href="#cfg" data-t="skipA"></a>
+<header class="bar">
+ <a class="mark" href="produit.html"><img src="assets/wordmark-color.png" width="900" height="134" alt="BloodBox"></a>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn ghost sm backlink" href="produit.html"><span aria-hidden="true">←</span> <span data-t="aBack"></span></a>
+</header>
+
+<main class="cfg-main" id="cfg">
+ <div class="cfg-head"><h1 data-t="aH"></h1><p class="lead" data-t="aP"></p><p class="warn" data-t="aWarn"></p></div>
+ <div class="cfg-grid">
+  <div class="cfg-vis">
+   <div class="vis-card"><img id="visImg" src="assets/render-hero.png" alt="" width="1600" height="1000"><span class="count num" id="visN"></span><span class="mode" id="visMode"></span></div>
+  </div>
+  <div class="cfg-steps">
+   <section class="step"><h2 id="h1s"><span class="sn">1</span><span data-t="s1"></span></h2><p class="sp" data-t="s1P"></p><div class="opts" id="optType" role="radiogroup" aria-labelledby="h1s"></div></section>
+   <section class="step"><h2 id="h2s"><span class="sn">2</span><span data-t="s2"></span></h2><div class="opts two" id="optForm" role="radiogroup" aria-labelledby="h2s"></div></section>
+   <section class="step"><h2><span class="sn">3</span><span data-t="s3"></span></h2><p class="sp" data-t="s3P"></p>
+    <div class="qty"><button class="qb" id="qMinus" data-ta="aria-label:minus">−</button><output class="num" id="qVal" aria-live="polite"></output><button class="qb" id="qPlus" data-ta="aria-label:plus">+</button></div>
+    <input type="range" id="qRange" min="1" max="120" step="1" data-ta="aria-label:s3"></section>
+   <section class="step"><h2 id="h6s"><span class="sn">4</span><span data-t="s6"></span></h2><p class="sp" data-t="s6P"></p><div class="opts two" id="optHost" role="radiogroup" aria-labelledby="h6s"></div></section>
+   <section class="step"><h2 id="h4s"><span class="sn">5</span><span data-t="s4"></span></h2><div class="opts two" id="optRech" role="radiogroup" aria-labelledby="h4s"></div></section>
+   <section class="step"><h2 id="h5s"><span class="sn">6</span><span data-t="s5"></span></h2><p class="sp" data-t="s5P"></p><div class="opts two" id="optPilot" role="radiogroup" aria-labelledby="h5s"></div></section>
+   <section class="step inc"><h2 data-t="inc"></h2><ul id="incL"></ul><p class="lab" id="labNote" hidden data-t="labNote"></p></section>
+   <section class="step sum" aria-labelledby="sumH"><h2 id="sumH" data-t="sumH"></h2><table class="num"><tbody id="sumLines"></tbody></table><dl class="kpis" id="sumK"></dl><p class="small" data-t="sDrawN"></p></section>
+  </div>
+ </div>
+</main>
+
+<div class="buybar" role="region" aria-label="Total">
+ <div class="bb-in"><div><b class="num" id="bbY1"></b><span id="bbM"></span></div><div class="bb-act"><a class="btn" id="bbQuote" href="produit.html#contact" data-t="quote"></a><span class="small" data-t="quoteS"></span></div></div>
+</div>
+
+<footer class="foot"><div class="in"><p class="legal" data-t="foot"></p></div></footer>
+<script src="js/acheter.js"></script>
+</body>
+</html>

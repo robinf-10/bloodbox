@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Day Labs · L'entreprise derrière BloodBox (projet étudiant)</title>
+<meta name="description" content="Next Day Labs, société en création issue du master ILIS (Université de Lille) : à propos, l'équipe, nos valeurs, notre produit BloodBox et le contact. Projet étudiant, produit non commercialisé.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/entreprise.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-site.js"></script>
+<script src="js/text-entreprise.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+</head>
+<body class="ent">
+<a class="skip" href="#apropos" data-t="skipE"></a>
+
+<header class="bar">
+ <a class="mark ndl" href="#top"><img src="assets/logo-nextdaylabs.png" width="1528" height="734" alt="Next Day Labs"></a>
+ <nav aria-label="Sections"><a href="#apropos" data-t="eNavAbout"></a><a href="#equipe" data-t="eNavTeam"></a><a href="#valeurs" data-t="eNavVal"></a><a href="produit.html" data-t="eNavProd"></a><a href="#contact" data-t="eNavCont"></a></nav>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn sm" href="demo.html" data-t="eProdB"></a>
+</header>
+
+<main id="top">
+<section class="e-hero" aria-labelledby="ehH">
+ <div class="wrap e-hero-grid">
+  <div class="e-hero-txt"><span class="st" data-s="paper"><i></i><span data-t="eHeroK"></span></span><h1 id="ehH" data-t="eHeroH"></h1><p class="lead" data-t="eHeroP"></p>
+   <div class="acts"><a class="btn" href="produit.html" data-t="eHeroA"></a><a class="link" href="#equipe" data-t="eHeroB"></a></div></div>
+  <figure class="e-group"><img src="assets/team/groupe.jpg" width="1600" height="1162" data-ta="alt:eGroupAlt" alt=""></figure>
+ </div>
+</section>
+
+<section class="e-about" id="apropos" aria-labelledby="eaH">
+ <div class="wrap e-about-grid">
+  <div><h2 id="eaH" data-t="eAboutH"></h2><div id="eAbout"></div>
+   <div class="mission"><b data-t="eMission"></b><p data-t="eMissionP"></p></div></div>
+  <ol class="e-facts" id="eFacts"></ol>
+ </div>
+</section>
+
+<section class="e-team" id="equipe" aria-labelledby="etH">
+ <div class="wrap"><div class="head c"><h2 id="etH" data-t="eTeamH"></h2><p class="lead" data-t="eTeamP"></p></div>
+  <ul class="people" id="people"></ul><p class="small c" data-t="progNote"></p></div>
+</section>
+
+<section class="e-vals dark" id="valeurs" aria-labelledby="evH">
+ <div class="wrap"><div class="head c"><h2 id="evH" data-t="eValH"></h2><p class="lead" data-t="eValP"></p></div>
+  <ol class="vgrid" id="vgrid"></ol></div>
+</section>
+
+<section class="e-prod" id="produit" aria-labelledby="epH">
+ <div class="wrap e-prod-grid">
+  <div><span class="kick" data-t="eProdK"></span><h2 id="epH"><img src="assets/lockup-color.png" width="1200" height="226" alt="BloodBox, Smart Blood Management"></h2><p class="lead" data-t="eProdP"></p>
+   <ul class="ck" id="eProdL"></ul>
+   <div class="acts"><a class="btn" href="produit.html" data-t="eProdA"></a><a class="btn ghost" href="demo.html" data-t="eProdB"></a><a class="link" href="conception.html" data-t="eProdC"></a></div>
+   <p class="small" data-t="eProdNote"></p></div>
+  <img class="e-render" src="assets/render-hero.png" width="1600" height="1000" data-ta="alt:eProdAlt" alt="">
+ </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ctcH">
+ <div class="wrap ct-grid">
+  <div class="ct-txt"><h2 id="ctcH" data-t="ctcH"></h2><p class="lead" data-t="ctcP"></p><ul class="ct-why" id="ctWhy"></ul><p class="small" data-t="ctcNote"></p></div>
+  <div class="ct-card" data-ui>
+   <form id="ctForm" novalidate>
+    <fieldset class="subj"><legend data-t="fSubj"></legend><div id="fSubjOpts"></div></fieldset>
+    <div class="row2"><label><span data-t="fName"></span><input name="name" autocomplete="name" required></label><label><span data-t="fRole"></span><select name="role" id="fRoleSel"></select></label></div>
+    <div class="row2"><label><span data-t="fOrg"></span><input name="org" autocomplete="organization" required></label><label><span data-t="fType"></span><select name="type" id="fTypeSel"></select></label></div>
+    <div class="row2"><label><span data-t="fMail"></span><input name="mail" type="email" autocomplete="email" required></label><label><span data-t="fBoxes"></span><select name="boxes" id="fBoxSel"></select></label></div>
+    <label><span data-t="fMsg"></span><textarea name="msg" rows="4"></textarea></label>
+    <label class="cons"><input type="checkbox" name="ok" required><span data-t="fCons"></span></label>
+    <p class="err" id="ctErr" role="alert"></p>
+    <button class="btn" type="submit" data-t="fSend"></button>
+   </form>
+   <div class="ct-done" id="ctDone" hidden tabindex="-1"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="in">
+  <div class="brands"><img class="logo" src="assets/logo-nextdaylabs.png" alt="Next Day Labs" width="1528" height="734" style="width:200px"><img class="logo" src="assets/lockup-color.png" alt="BloodBox" width="1200" height="226"></div>
+  <p class="legal" data-t="footE"></p>
+ </div>
+</footer>
+
+<script src="js/contact.js"></script>
+<script src="js/entreprise.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

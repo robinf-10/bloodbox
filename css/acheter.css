@@ -1,0 +1,42 @@
+/* Configurateur : visuel collant à gauche, étapes à droite, total collant en bas (comme la page d'achat d'apple.com). */
+.buy{background:var(--paper)}
+.cfg-main{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,72px) var(--m) 140px}
+.cfg-head{max-width:760px;margin-bottom:clamp(28px,4vw,56px)}
+.cfg-head h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.035em}
+.cfg-head .lead{margin-top:14px;color:var(--ink-2);font-size:clamp(17px,1.5vw,21px)}
+.warn{margin-top:14px;font-size:14px;color:var(--ink-2);padding:10px 14px;border-left:3px solid var(--red);background:var(--paper-2);border-radius:0 12px 12px 0}
+.cfg-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cfg-vis{position:sticky;top:80px}
+.vis-card{position:relative;background:var(--paper-2);border-radius:var(--r);padding:clamp(20px,3vw,48px);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.vis-card img{width:100%;height:auto}
+.vis-card .count{position:absolute;right:24px;top:20px;font-size:clamp(28px,3vw,44px);font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.vis-card .mode{position:absolute;left:24px;top:28px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.step{padding:28px 0;border-bottom:1px solid var(--paper-3)}.step:first-child{padding-top:0}
+.step h2{display:flex;align-items:center;gap:12px;font-size:clamp(21px,1.8vw,26px);margin-bottom:6px}
+.sn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:800;flex:none}
+.sp{color:var(--ink-2);font-size:15px;margin-bottom:14px}
+.opts{display:grid;gap:10px;margin-top:12px}.opts.two{grid-template-columns:1fr 1fr}
+.op{display:grid;gap:4px;text-align:left;padding:16px 18px;border:1.5px solid #cfd4de;border-radius:18px;background:#fff;min-height:56px;transition:border-color .15s,box-shadow .15s,transform .12s var(--ease-out)}
+.op:hover{border-color:#8f98ab}.op:active{transform:scale(.985)}
+.op[aria-checked=true]{border-color:var(--navy);box-shadow:0 0 0 1.5px var(--navy)}
+.op b{font-size:16px}.op span{font-size:14px;color:var(--ink-2);line-height:1.4}.op em{font-style:normal;font-weight:700;color:var(--navy);font-size:15px;margin-top:4px}
+.qty{display:flex;align-items:center;gap:16px;margin:14px 0 10px}
+.qb{width:48px;height:48px;border-radius:50%;border:1.5px solid #cfd4de;background:#fff;font-size:24px;font-weight:600;line-height:1}
+.qb:disabled{opacity:.35;cursor:not-allowed}
+#qVal{font-size:28px;font-weight:800;color:var(--navy);min-width:7ch;text-align:center}
+#qRange{width:100%;accent-color:var(--red);height:44px}
+.inc ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink-2);font-size:15px}
+.lab{margin-top:12px;font-size:14px;color:var(--navy);font-weight:600}
+.sum table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.sum th,.sum td{padding:9px 0;border-bottom:1px solid var(--paper-3);font-weight:500;text-align:left}.sum td{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.kpis div{background:var(--paper-2);border-radius:16px;padding:14px 16px}.kpis dt{font-size:13px;color:var(--ink-2)}.kpis dd{margin:4px 0 0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--paper-3)}
+.bb-in{max-width:1240px;margin:0 auto;padding:12px var(--m);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bb-in b{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;color:var(--navy);letter-spacing:-.02em}.bb-in span{font-size:13px;color:var(--ink-2)}
+.bb-act{display:flex;align-items:center;gap:14px}
+.buy .foot{padding-bottom:120px}
+@media(max-width:900px){.cfg-grid{grid-template-columns:1fr}.cfg-vis{position:static}.vis-card{aspect-ratio:16/9}}
+@media(max-width:560px){.opts.two{grid-template-columns:1fr}.bb-act .small{display:none}.kpis dd{font-size:19px}}
+@media(max-width:1100px){.opts.two{grid-template-columns:1fr}}
+@media(max-width:560px){.buy .foot{padding-bottom:190px}}

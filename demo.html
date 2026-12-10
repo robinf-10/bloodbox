@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodBox · Démonstration</title>
+<meta name="description" content="Démonstration interactive et fictive de BloodBox, projet étudiant : vous êtes infirmière, vous prélevez, la boîte guide et pèse, vous décidez.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/demo.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-demo.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="demo">
+<a class="skip" href="#mission" data-t="skip">Aller à la consigne</a>
+
+<header class="bar dark">
+ <a class="mark" href="produit.html"><img src="assets/wordmark-negative.png" width="900" height="134" alt="BloodBox"></a>
+ <ol class="steps" id="steps">
+  <li data-k="context" data-t="sContext">Contexte</li><li data-k="prep" data-t="sPrep">Préparation</li><li data-k="draw" data-t="sDraw">Prélèvement</li><li data-k="check" data-t="sCheck">Validation</li><li data-k="send" data-t="sSend">Transport</li><li data-k="lab" data-t="sLab">Laboratoire</li><li data-k="bilan" data-t="sBilan">Bilan</li>
+ </ol>
+ <button class="btn ghost sm" id="pause" hidden data-t="pause">Pause</button>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn ghost sm backlink" href="produit.html"><span aria-hidden="true">←</span> <span data-t="back">Découvrir BloodBox</span></a>
+</header>
+
+<div class="tabs" role="tablist">
+ <button role="tab" id="tabBox" aria-selected="true" aria-controls="scene" data-t="tabBox">Boîte</button>
+ <button role="tab" id="tabPost" aria-selected="false" aria-controls="poste"><span data-t="tabPost">Poste soignant</span><i class="dot" id="tabDot" hidden></i></button>
+</div>
+
+<main class="grid">
+ <section class="scene dark" id="scene" aria-label="Boîte BB-07" data-ta="aria-label:ariaBox">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="scr2d" width="720" height="868" hidden aria-hidden="true"></canvas>
+  <div class="cos" id="cos" aria-hidden="true"></div>
+  <span class="fict" data-t="fict">Situation fictive</span>
+  <p class="fail" id="fail" hidden data-t="fail3d"></p>
+  <section class="mission" id="mission" tabindex="-1" aria-live="polite"></section>
+ </section>
+
+ <aside class="poste" id="poste" data-ui aria-label="Poste soignant" data-ta="aria-label:tPost">
+  <div class="ah"><b>BloodBox</b><span class="svc" data-t="appSvc">Cardiologie · 3e étage</span><span class="usr" data-t="appUser">L. Martin · IDE</span><span class="clk num" id="clk">10:00</span></div>
+  <div class="ptabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="pPost" id="ptPost" data-t="tPost">Poste soignant</button><button role="tab" aria-selected="false" aria-controls="pLab" id="ptLab" data-t="tLab" disabled>Laboratoire</button></div>
+  <div class="pbody" id="pPost">
+   <div class="card"><div class="row"><b>BB-07</b><span class="chip" id="chip">—</span><span class="small" id="loc">—</span></div>
+    <div class="route" id="route" hidden><span></span><span></span><span></span><i id="routeDot"></i></div></div>
+   <div class="card"><h4 data-t="tubesT">Tubes à prélever</h4>
+    <table><thead><tr><th>#</th><th data-t="thT">Tube</th><th class="n" data-t="thV">Attendu</th><th class="n" data-t="thM">Mesuré</th><th data-t="thS">Statut</th></tr></thead><tbody id="tbody"></tbody></table></div>
+   <div class="card"><h4 data-t="wT">Dernière pesée</h4><div class="wv num" id="wv">—</div><div class="wbar"><i id="wbar"></i><u></u></div><div class="small num" id="wd">—</div></div>
+   <div class="card"><h4 data-t="tempT">Températures</h4><div id="temps" class="temps"></div></div>
+   <div class="card"><h4 data-t="notifs">Notifications</h4><div id="nl" class="nl"></div></div>
+   <div class="card"><h4 data-t="trace">Traçabilité</h4><div class="log" id="log"></div></div>
+  </div>
+  <div class="pbody" id="pLab" hidden>
+   <div class="card"><h4 data-t="labT">Laboratoire central</h4><div id="labBody"></div><p class="small" data-t="labNote"></p></div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+ </aside>
+</main>
+
+<div class="intro dark" id="intro" role="dialog" aria-modal="true" aria-labelledby="introH">
+ <div class="in">
+  <h1 id="introH" data-t="introH">10:00, cardiologie, 3e étage.</h1>
+  <p class="lead" data-t="introP"></p>
+  <div class="go">
+   <button class="btn" id="bPlay"><span data-t="play">Commencer</span> <span class="arr" aria-hidden="true">→</span></button>
+   <span class="small" data-t="dur">Environ 3 minutes</span>
+  </div>
+  <fieldset class="guide">
+   <legend data-t="guideP">La démo s'enchaîne seule</legend>
+   <label><input type="radio" name="gc" value="ok" checked> <span data-t="gOk">Volume suffisant</span></label>
+   <label><input type="radio" name="gc" value="redo"> <span data-t="gRedo">Repiquer</span></label>
+   <button class="btn ghost" id="bGuide" data-t="guide">Lecture guidée</button>
+  </fieldset>
+  <label class="labmode"><input type="checkbox" id="labMode"> <span><b data-t="labMode"></b><br><span class="small" data-t="labModeS"></span></span></label>
+  <p class="note" data-t="introNote"></p>
+ </div>
+</div>
+
+<div class="bilan" id="bilan" hidden tabindex="-1"></div>
+<div class="subs" id="subs" hidden aria-live="polite"></div>
+
+<footer class="minifoot"><span data-t="foot"></span><div class="org"><img src="assets/logo-nextdaylabs.png" alt="Next Day Labs" width="1528" height="734"><span data-t="orgL"></span></div></footer>
+
+<script type="module" src="js/demo.js"></script>
+</body>
+</html>

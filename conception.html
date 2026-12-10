@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodBox · Explorer le prototype en 3D (projet étudiant)</title>
+<meta name="description" content="Le prototype 3D de BloodBox, projet étudiant ILIS : tournez la boîte, ouvrez-la, passez-la en vue radio et détaillez chaque élément avec les niveaux du cahier des charges. Produit en conception, non commercialisé.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/explore.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-explore.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="ex">
+<a class="skip" href="#parts" data-t="skip"></a>
+
+<header class="bar">
+ <a class="mark" href="produit.html"><img src="assets/wordmark-color.png" width="900" height="134" alt="BloodBox"></a>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn ghost sm backlink" href="produit.html#conception"><span aria-hidden="true">←</span> <span data-t="back"></span></a>
+ <a class="btn sm" href="demo.html" data-t="nDemo"></a>
+</header>
+
+<main class="ex-main">
+ <section class="stage" id="stage" aria-labelledby="exH">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="marks" id="marks"></div>
+  <div class="stage-head"><h1 id="exH" data-t="h1"></h1><p class="hint" id="hint"></p></div>
+  <div class="poster" id="poster" hidden><img src="assets/render-explode.png" alt="" data-ta="alt:imgEx" width="1600" height="1000"><img src="assets/render-xray.png" alt="" data-ta="alt:imgX" width="1600" height="1000"><p data-t="fail"></p></div>
+  <div class="tools" role="toolbar" id="tools" data-ta="aria-label:tools">
+   <button class="tg" id="tOpen" aria-pressed="false"></button>
+   <button class="tg" id="tXray" aria-pressed="false" data-t="tXray"></button>
+   <button class="tg" id="tExplode" aria-pressed="false" data-t="tExplode"></button>
+   <button class="tg" id="tDock" aria-pressed="false" data-t="tDock"></button>
+   <button class="tg ic" id="tReset" data-ta="aria-label:tReset;title:tReset"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+ </section>
+
+ <aside class="panel" id="parts" tabindex="-1" aria-live="polite"></aside>
+</main>
+
+<footer class="foot">
+ <div class="in">
+  <div class="brands"><img class="logo" src="assets/lockup-color.png" alt="" width="1200" height="226"><div class="org"><img src="assets/logo-nextdaylabs.png" alt="Next Day Labs" width="1528" height="734"><span data-t="orgL"></span></div></div>
+  <div class="cols"><div><h4 data-t="fLeg"></h4><ul><li><span class="st" data-s="demo"><i></i><span data-t="sDemo"></span></span></li><li><span class="st" data-s="paper"><i></i><span data-t="sPaper"></span></span></li><li><span class="st" data-s="validate"><i></i><span data-t="sVal"></span></span></li><li><span class="st" data-s="future"><i></i><span data-t="sFut"></span></span></li></ul></div></div>
+  <p class="legal" data-t="foot"></p>
+ </div>
+</footer>
+
+<script type="module" src="js/explore.js"></script>
+</body>
+</html>

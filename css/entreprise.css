@@ -1,0 +1,38 @@
+/* Page « L'entreprise » (Next Day Labs) : mêmes jetons que la vitrine (base.css, site.css). */
+.mark.ndl img{height:34px}
+.e-hero{padding:clamp(48px,8vw,110px) 0 var(--gap)}
+.e-hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.e-hero h1{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.035em;margin:18px 0 20px}
+.e-hero .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.e-group{margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px rgba(0,27,75,.16)}
+.e-group img{width:100%;height:auto}
+.e-about{padding:var(--gap) 0;background:var(--paper-2)}
+.e-about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.e-about h2,.e-prod h2{font-size:var(--t-h2);margin-bottom:22px}
+#eAbout p{font-size:19px;line-height:1.55;color:var(--ink);margin-bottom:16px}
+.mission{margin-top:28px;padding:22px 26px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 18px 18px 0}
+.mission b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}.mission p{margin-top:6px;font-size:18px}
+.e-facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.e-facts li{background:var(--paper);border-radius:20px;padding:20px 24px;display:grid;gap:4px}
+.e-facts b{font-size:22px;letter-spacing:-.02em;color:var(--navy)}.e-facts span{color:var(--ink-2);font-size:15px}
+.e-team{padding:var(--gap) 0}
+.people{list-style:none;margin:56px 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.people li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.people img{width:min(180px,80%);aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;margin-bottom:12px;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--red)}
+.people b{font-size:18px}.people .prog{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--red)}.people .role{font-size:14px;color:var(--ink-2);max-width:24ch}
+.e-vals{padding:var(--gap) 0;background:var(--navy);color:#fff}.e-vals .lead{color:#c6cfe0}
+.vgrid{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vgrid li{background:rgba(255,255,255,.07);border-radius:var(--r);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:10px}
+.vgrid .vn{font-size:14px;font-weight:800;color:#ff5a62}.vgrid h3{font-size:clamp(20px,1.8vw,26px)}.vgrid p{color:#c6cfe0;font-size:15px;line-height:1.5}
+.e-prod{padding:var(--gap) 0}
+.e-prod-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.e-prod .kick{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.e-prod h2{margin-top:14px}.e-prod h2 img{width:min(420px,100%);height:auto}
+.ck{list-style:none;margin:24px 0;padding:0;display:grid;gap:10px}.ck li{padding-left:30px;position:relative;font-size:17px}
+.ck li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:20px;text-align:center}
+.e-prod .acts{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:16px}
+.e-render{width:100%;height:auto}
+.ent .contact{background:var(--paper-2)}.ent .ct-card{background:var(--paper)}
+@media(max-width:1080px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.e-hero-grid,.e-about-grid,.e-prod-grid{grid-template-columns:1fr}.e-group{order:-1}}
+@media(max-width:560px){.people{grid-template-columns:1fr 1fr}.vgrid{grid-template-columns:1fr}.mark.ndl img{height:28px}}

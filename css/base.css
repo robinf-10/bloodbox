@@ -1,0 +1,115 @@
+/* BloodBox · socle commun (vitrine + démo), d'après la charte graphique 2026.
+   Bleu marine #001B4B (principale) · Rouge sang #DA0209 (accent) · Blanc · Noir profond #0B0B0D.
+   Typographie : Montserrat (la charte la désigne pour le nom et le slogan). */
+
+:root{
+  --navy:#001b4b; --navy-2:#0a2a63; --navy-3:#163a7a;
+  --paper:#ffffff; --paper-2:#f5f5f7; --paper-3:#e8e8ed;
+  --ink:#001b4b; --ink-2:#4b5675;
+  --graphite:#0b0b0d; --graphite-2:#161619; --graphite-3:#26262b;
+  --on-dark:#f5f5f7; --on-dark-2:#a1a1a6;
+  --red:#da0209; --red-hi:#b80007;
+  --amber:#a85d00; --amber-hi:#ff9f0a; --ok:#1d7a3a; --ok-hi:#30d158;
+  --cit:#7fb2e5; --sst:#e8b400; --hep:#3f9e5f; --edta:#8a5cc2; --flu:#9a9a9e;
+  --font:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --m:clamp(20px,4vw,48px);
+  --gap:clamp(96px,12vw,180px);
+  --t-display:clamp(48px,8vw,112px);
+  --t-h2:clamp(34px,5vw,72px);
+  --t-state:clamp(19px,1.7vw,24px);
+  --t-body:17px; --t-small:14px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --r:28px;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img,canvas,svg,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2f7bf6;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--m);top:-60px;z-index:100;background:var(--navy);color:#fff;padding:12px 16px;text-decoration:none;border-radius:12px}
+.skip:focus{top:8px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+
+/* barre de navigation : un calque translucide, le contenu défile dessous */
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);height:56px;padding:0 var(--m);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--ink)}
+.bar.dark{background:rgba(11,11,13,.78);color:var(--on-dark)}
+.mark{flex:none;display:flex;align-items:center;margin-right:auto;min-height:44px;text-decoration:none}
+.mark img{height:18px;width:auto;flex:none}
+.bar nav{display:flex;gap:clamp(14px,2.2vw,32px)}
+.bar nav a{padding-inline:4px;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:500;min-height:44px;display:flex;align-items:center;opacity:.8;transition:opacity .2s}
+.bar nav a:hover{opacity:1}
+.lang{flex:none;display:flex;background:rgba(0,27,75,.06);border-radius:980px;padding:2px}
+.bar.dark .lang{background:rgba(255,255,255,.1)}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;font-size:12px;font-weight:700;border-radius:980px;opacity:1;color:var(--ink-2);transition:background .2s,opacity .2s}
+.lang button[aria-pressed=true]{background:var(--paper);opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bar.dark .lang button{color:var(--on-dark-2)}
+.bar.dark .lang button[aria-pressed=true]{background:var(--graphite-3);color:#fff}
+@media(max-width:1180px){.bar nav{display:none}}
+
+/* boutons : pilules, une couleur pleine ; réponse immédiate à l'appui */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:980px;background:var(--red);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,transform .12s var(--ease-out)}
+.btn:hover{background:var(--red-hi)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(0,27,75,.07);color:var(--ink)}
+.btn.ghost:hover{background:rgba(0,27,75,.12)}
+.dark .btn.ghost{background:rgba(255,255,255,.12);color:var(--on-dark)}
+.dark .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn.navy{background:var(--navy)}.btn.navy:hover{background:var(--navy-2)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.bar .btn{flex:none}
+.backlink{min-width:44px}
+@media(max-width:400px){.bar{padding:0 12px}.bar .btn.sm{padding:0 11px;font-size:13px}}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#0066cc;font-weight:500;text-decoration:none}
+.dark .link{color:#2997ff}
+.link:hover{text-decoration:underline}
+.link::after{content:"›";font-size:1.25em;line-height:1}
+@media(max-width:440px){.bar{gap:8px}.bar .btn.sm{padding:0 12px}}
+
+/* statuts : forme + texte, jamais la couleur seule */
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.dark .st{color:var(--on-dark-2)}
+.st i{flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+.st[data-s=demo]{color:var(--red)}
+.dark .st[data-s=demo]{color:#ff4d55}
+.st[data-s=paper] i{background:linear-gradient(90deg,currentColor 50%,transparent 50%);box-shadow:inset 0 0 0 2px currentColor}
+.st[data-s=validate] i{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.st[data-s=future] i{width:14px;border-radius:0;background:none;position:relative}
+.st[data-s=future] i::before{content:"→";position:absolute;inset:-5px 0 0;font-style:normal;font-size:15px;line-height:1}
+
+/* pied de page, à la manière d'apple.com : petit, gris, organisé */
+.foot{background:var(--paper-2);color:var(--ink-2);padding:56px var(--m) 32px;font-size:12px;line-height:1.5}
+.foot .in{max-width:1080px;margin:0 auto}
+.foot .logo{width:min(260px,60vw);height:auto;margin-bottom:28px}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px 40px;padding:24px 0;border-top:1px solid var(--paper-3)}
+.foot h4{font-size:12px;font-weight:700;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot a{color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot a:hover{text-decoration:underline;color:var(--ink)}
+.foot .legal{border-top:1px solid var(--paper-3);padding-top:18px;margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* société porteuse : Next Day Labs (en création) */
+.foot .brands{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-bottom:28px}
+.foot .brands .logo{margin-bottom:0}
+.org{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--ink-2)}
+.org img{height:52px;width:auto}
+.minifoot .org{margin-left:auto;background:#fff;border-radius:980px;padding:4px 14px 4px 8px;color:var(--ink-2)}
+.minifoot .org img{height:26px}
+
+.small{font-size:var(--t-small);color:var(--ink-2)}
+
+/* menu des sections sous 1180 px (la barre ne montre alors que logo, langue et boutons) */
+.menu-b{display:none;flex:none;min-width:44px;min-height:44px;justify-content:center;padding:0 12px;font-size:20px!important;border:0;border-radius:980px;background:rgba(0,27,75,.07);font-weight:600;font-size:14px;color:var(--ink)}
+@media(max-width:1180px){.bar:has(nav) .menu-b{display:inline-flex;align-items:center}
+ .bar nav.open{display:flex;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--m) 16px;background:#fff;border-bottom:1px solid var(--paper-3);box-shadow:0 12px 30px rgba(0,27,75,.08)}
+ .bar nav.open a{font-size:17px;opacity:1;border-bottom:1px solid var(--paper-3)}}
+@media(max-width:420px){.bar .btn.ghost.sm:not(.backlink){display:none}}

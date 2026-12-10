@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le logiciel BloodBox, côté établissement (maquette, projet étudiant)</title>
+<meta name="description" content="Maquette interactive du logiciel BloodBox installé dans le système d'information de l'établissement : parc de boîtes, statistiques, vue soignant. Données fictives, projet étudiant.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/logiciel.css">
+<script src="js/i18n.js"></script>
+<script src="js/text-logiciel.js"></script>
+</head>
+<body class="sw">
+<a class="skip" href="#app" data-t="skipL"></a>
+<header class="bar">
+ <a class="mark" href="produit.html"><img src="assets/wordmark-color.png" width="900" height="134" alt="BloodBox"></a>
+ <div class="lang" role="group" aria-label="Langue / Language"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <a class="btn ghost sm backlink" href="produit.html"><span aria-hidden="true">←</span> <span data-t="lBack"></span></a>
+</header>
+<main>
+ <section class="l-head"><span class="st" data-s="paper"><i></i><span data-t="lK"></span></span><h1 data-t="lH"></h1><p class="lead" data-t="lP"></p><p class="fictl" data-t="lFict"></p></section>
+
+ <section class="appwin" id="app" aria-label="Maquette du logiciel" data-ui>
+  <div class="tb"><i></i><i></i><i></i><b>BloodBox</b><span id="siteName"></span></div>
+  <div class="appb">
+   <aside class="side">
+    <label class="rolel"><span data-t="role"></span>
+     <select id="role"></select></label>
+    <nav class="snav" id="snav" aria-label="Menu"></nav>
+   </aside>
+   <div class="pane" id="pane" tabindex="-1"></div>
+  </div>
+  <div class="tip" id="tip" role="status" hidden></div>
+ </section>
+
+ <section class="l-arch" aria-labelledby="arH">
+  <h2 id="arH" data-t="archH"></h2><p class="lead" data-t="archP"></p>
+  <ol class="flowd" id="arch"></ol>
+  <h3 data-t="modesH"></h3><div class="modes" id="modes"></div>
+  <h3 data-t="rolesH"></h3><dl class="roles" id="roles"></dl>
+  <h3 data-t="devH"></h3><ol class="devp" id="devp"></ol>
+  <p class="small" data-t="archNote"></p>
+ </section>
+</main>
+<footer class="foot"><div class="in"><p class="legal" data-t="foot"></p></div></footer>
+<script src="js/logiciel.js"></script>
+</body>
+</html>

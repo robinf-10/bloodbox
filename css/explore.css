@@ -1,0 +1,84 @@
+/* Explorateur de conception : la scène 3D à gauche, la fiche de l'élément à droite.
+   Vue normale sur fond clair ; vue radio sur fond bleu marine quadrillé, comme un plan. */
+body.ex{background:var(--paper)}
+.ex .bar{gap:16px}
+.ex-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);height:calc(100dvh - 56px);min-height:560px}
+.stage{position:relative;overflow:hidden;background:var(--paper-2);transition:background-color .5s var(--ease-out)}
+.stage.xray{background-color:var(--navy);background-image:linear-gradient(rgba(127,178,229,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.09) 1px,transparent 1px);background-size:40px 40px}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+.stage-head{position:absolute;top:24px;left:var(--m);right:var(--m);pointer-events:none}
+.stage-head h1{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.03em;transition:color .4s}
+.hint{margin-top:8px;font-size:14px;color:var(--ink-2);transition:color .4s}
+.stage.sel .stage-head{opacity:0;transition:opacity .3s}.stage-head{transition:opacity .3s}
+.xray .stage-head h1{color:#fff}.xray .hint{color:#b8c8e6}
+
+/* commandes : une pilule translucide posée sur la scène */
+.tools{position:absolute;left:0;right:0;margin-inline:auto;width:max-content;bottom:24px;display:flex;gap:4px;padding:5px;border-radius:980px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 2px 14px rgba(0,27,75,.12);max-width:calc(100% - 24px);overflow-x:auto}
+.tg{flex:none;min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:980px;background:none;font-size:14px;font-weight:600;color:var(--ink);transition:background .2s,color .2s,transform .12s var(--ease-out)}
+.tg:hover{background:rgba(0,27,75,.07)}
+.tg:active{transform:scale(.96)}
+.tg[aria-pressed=true]{background:var(--navy);color:#fff}
+.tg.ic{padding:0;display:grid;place-items:center}
+.xray .tools{background:rgba(10,42,99,.72);box-shadow:none}
+.xray .tg{color:#e6ecf7}.xray .tg:hover{background:rgba(255,255,255,.1)}.xray .tg[aria-pressed=true]{background:#fff;color:var(--navy)}
+
+/* repères numérotés */
+.marks{position:absolute;inset:0;pointer-events:none}
+.mk{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;margin:-22px 0 0 -22px;padding:8px;border:0;background:none;color:var(--ink);font-size:12px;font-weight:600}
+.mk b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--navy);font-size:12px;font-weight:800;box-shadow:0 1px 6px rgba(0,27,75,.25);transition:background .2s,color .2s,transform .15s var(--ease-out)}
+.mk span{opacity:0;transform:translateX(-4px);background:rgba(0,27,75,.92);color:#fff;padding:5px 10px;border-radius:980px;white-space:nowrap;transition:opacity .2s,transform .2s var(--ease-out);pointer-events:none}
+.mk:hover b,.mk:focus-visible b{transform:scale(1.12)}
+.mk:hover span,.mk:focus-visible span,.mk.on span{opacity:1;transform:none}
+.mk.on b{background:var(--red);color:#fff}
+.xray .mk b{background:rgba(255,255,255,.92)}
+
+/* repli sans WebGL */
+.poster{position:absolute;inset:110px var(--m) 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.poster img{width:100%;height:auto;border-radius:18px;background:#fff}
+.poster p{grid-column:1/-1;color:var(--ink-2);font-size:15px}
+
+/* fiche */
+.panel{overflow:auto;padding:32px clamp(20px,2.4vw,36px) 40px;border-left:1px solid var(--paper-3);outline:none}
+.panel .lead{font-size:19px;line-height:1.45;color:var(--ink)}
+.panel .dims{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.panel h2{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:30px 0 8px}
+.plist{list-style:none;margin:0;padding:0}
+.plist button{width:100%;display:grid;grid-template-columns:32px 1fr;grid-template-areas:"n t" "n s";gap:2px 12px;align-items:center;text-align:left;padding:10px 10px;min-height:56px;border:0;border-radius:14px;background:none;transition:background .15s}
+.plist button:hover{background:var(--paper-2)}
+.plist b{grid-area:n;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--paper-2);color:var(--navy);font-size:12px;font-weight:800}
+.plist button>span:not(.st){grid-area:t;font-weight:600;font-size:16px}
+.plist .st{grid-area:s;font-size:12px}
+.panel .small{margin-top:24px;font-size:13px;color:var(--ink-2)}
+.back{padding:0;border:0;background:none;font-size:16px}.back::after{content:none}.back::before{content:"‹";font-size:1.25em;line-height:1;margin-right:4px}
+.det{margin-top:12px}
+.dh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dh b{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
+.dh h2{margin:0;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.025em;text-transform:none;color:var(--ink)}
+.det h3{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:26px 0 8px}
+.det p{font-size:17px;line-height:1.5}
+.det ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.det li{font-size:16px;line-height:1.45}
+.refs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:22px}
+.refs span{font-size:13px;color:var(--ink-2);margin-right:4px}
+.refs i{font-style:normal;font-size:13px;font-weight:700;padding:4px 10px;border-radius:980px;background:var(--paper-2);color:var(--navy)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+
+@media(max-width:900px){
+ .ex-main{grid-template-columns:1fr;height:auto}
+ .stage{height:min(72dvh,620px)}
+ .panel{border-left:0;border-top:1px solid var(--paper-3);overflow:visible}
+ .tg{padding:0 12px;font-size:13px}
+ .poster{position:static;padding:110px var(--m) 24px;grid-template-columns:1fr}
+ .stage.flat{height:auto}
+}
+@media(max-width:620px){.ex .backlink span[data-t]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.stage-head h1{font-size:26px}}
+
+/* corrections de l'audit : les repères ne captent le clic que sur la pastille ; le repère actif passe devant */
+.mk{pointer-events:none}.mk b{pointer-events:auto}
+.mk.on{z-index:2}
+.xray .mk.on b{background:var(--red);color:#fff}
+.stage.ex .stage-head{opacity:0}
+.stage.flat .stage-head{position:static;padding:24px var(--m) 0}
+@media(max-width:900px){.stage.flat .poster{padding-top:16px}}
+@media(max-width:420px){.tg{padding:0 10px}}
